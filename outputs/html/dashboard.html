@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<title>招聘薪资与技能需求可视化看板</title>
+<style>
+body{font-family: Arial, Helvetica, sans-serif; margin: 24px; background:#fafafa;}
+h1{margin:0 0 12px 0;}
+.grid{display:grid; grid-template-columns: 1fr; gap:16px;}
+@media(min-width:1100px){.grid{grid-template-columns: 1fr 1fr;}}
+.card{background:white; border:1px solid #e6e6e6; border-radius:12px; padding:16px; box-shadow: 0 1px 2px rgba(0,0,0,.04);}
+img{max-width:100%; height:auto; border-radius:8px;}
+.tbl{width:100%; border-collapse: collapse;}
+.tbl th,.tbl td{padding:8px 10px; border-bottom:1px solid #eee; text-align:left;}
+.tbl th{cursor:pointer; background:#f5f5f5;}
+.small{color:#666; font-size:13px;}
+</style>
+</head>
+<body>
+<h1>招聘岗位薪资解析与技能需求可视化看板</h1>
+<p class="small">本看板不依赖第三方前端库：可点击表头排序；分析图来自 Matplotlib 输出。</p>
+
+<div class="grid">
+  <div class="card">
+    <h2>城市薪资 Top（中位月薪，k）</h2>
+    <table class="dataframe tbl" id="city_table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>city</th>
+      <th>n</th>
+      <th>salary_median_k</th>
+      <th>salary_mean_k</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>南京</td>
+      <td>67</td>
+      <td>24.0</td>
+      <td>23.5</td>
+    </tr>
+    <tr>
+      <td>广州</td>
+      <td>64</td>
+      <td>23.5</td>
+      <td>24.2</td>
+    </tr>
+    <tr>
+      <td>西安</td>
+      <td>64</td>
+      <td>22.0</td>
+      <td>22.9</td>
+    </tr>
+    <tr>
+      <td>上海</td>
+      <td>62</td>
+      <td>21.8</td>
+      <td>22.5</td>
+    </tr>
+    <tr>
+      <td>重庆</td>
+      <td>61</td>
+      <td>21.7</td>
+      <td>20.6</td>
+    </tr>
+    <tr>
+      <td>天津</td>
+      <td>47</td>
+      <td>21.5</td>
+      <td>22.0</td>
+    </tr>
+    <tr>
+      <td>成都</td>
+      <td>44</td>
+      <td>21.5</td>
+      <td>22.5</td>
+    </tr>
+    <tr>
+      <td>苏州</td>
+      <td>51</td>
+      <td>21.5</td>
+      <td>23.5</td>
+    </tr>
+    <tr>
+      <td>杭州</td>
+      <td>69</td>
+      <td>20.5</td>
+      <td>21.1</td>
+    </tr>
+    <tr>
+      <td>深圳</td>
+      <td>88</td>
+      <td>20.2</td>
+      <td>22.3</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+  <div class="card">
+    <h2>学历要求分布</h2>
+    <table class="dataframe tbl" id="edu_table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>education</th>
+      <th>n</th>
+      <th>salary_median_k</th>
+      <th>salary_mean_k</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>不限</td>
+      <td>63</td>
+      <td>23.5</td>
+      <td>24.3</td>
+    </tr>
+    <tr>
+      <td>大专</td>
+      <td>136</td>
+      <td>20.5</td>
+      <td>22.0</td>
+    </tr>
+    <tr>
+      <td>本科</td>
+      <td>386</td>
+      <td>21.5</td>
+      <td>22.3</td>
+    </tr>
+    <tr>
+      <td>硕士</td>
+      <td>145</td>
+      <td>21.0</td>
+      <td>21.7</td>
+    </tr>
+    <tr>
+      <td>博士</td>
+      <td>16</td>
+      <td>22.2</td>
+      <td>22.1</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+  <div class="card">
+    <h2>技能 Top（出现次数）</h2>
+    <table class="dataframe tbl" id="skill_table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>skill</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>机器学习</td>
+      <td>376</td>
+    </tr>
+    <tr>
+      <td>数据可视化</td>
+      <td>352</td>
+    </tr>
+    <tr>
+      <td>NumPy</td>
+      <td>268</td>
+    </tr>
+    <tr>
+      <td>XGBoost</td>
+      <td>263</td>
+    </tr>
+    <tr>
+      <td>LightGBM</td>
+      <td>262</td>
+    </tr>
+    <tr>
+      <td>Excel</td>
+      <td>262</td>
+    </tr>
+    <tr>
+      <td>PowerBI</td>
+      <td>261</td>
+    </tr>
+    <tr>
+      <td>Tableau</td>
+      <td>259</td>
+    </tr>
+    <tr>
+      <td>深度学习</td>
+      <td>258</td>
+    </tr>
+    <tr>
+      <td>A/B测试</td>
+      <td>252</td>
+    </tr>
+    <tr>
+      <td>PyTorch</td>
+      <td>250</td>
+    </tr>
+    <tr>
+      <td>Hadoop</td>
+      <td>249</td>
+    </tr>
+    <tr>
+      <td>Flink</td>
+      <td>246</td>
+    </tr>
+    <tr>
+      <td>统计学</td>
+      <td>246</td>
+    </tr>
+    <tr>
+      <td>R</td>
+      <td>245</td>
+    </tr>
+    <tr>
+      <td>LLM</td>
+      <td>243</td>
+    </tr>
+    <tr>
+      <td>推荐系统</td>
+      <td>241</td>
+    </tr>
+    <tr>
+      <td>Docker</td>
+      <td>239</td>
+    </tr>
+    <tr>
+      <td>SQL</td>
+      <td>238</td>
+    </tr>
+    <tr>
+      <td>Pandas</td>
+      <td>237</td>
+    </tr>
+    <tr>
+      <td>Kafka</td>
+      <td>236</td>
+    </tr>
+    <tr>
+      <td>TensorFlow</td>
+      <td>236</td>
+    </tr>
+    <tr>
+      <td>Python</td>
+      <td>235</td>
+    </tr>
+    <tr>
+      <td>Pyecharts</td>
+      <td>233</td>
+    </tr>
+    <tr>
+      <td>Matplotlib</td>
+      <td>226</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+  <div class="card">
+    <h2>分析图（Matplotlib）</h2>
+    <div class="card"><h3>box_salary_by_exp.png</h3><img src="../figures/box_salary_by_exp.png" alt="../figures/box_salary_by_exp.png"/></div>
+<div class="card"><h3>heatmap_city_exp.png</h3><img src="../figures/heatmap_city_exp.png" alt="../figures/heatmap_city_exp.png"/></div>
+<div class="card"><h3>scatter_exp_vs_salary.png</h3><img src="../figures/scatter_exp_vs_salary.png" alt="../figures/scatter_exp_vs_salary.png"/></div>
+  </div>
+</div>
+
+<script>
+function sortTable(tableId, colIndex) {
+  const table = document.getElementById(tableId);
+  const tbody = table.tBodies[0];
+  const rows = Array.from(tbody.rows);
+  const asc = table.getAttribute("data-sort-asc") !== "true";
+  rows.sort((a,b)=>{
+    const av=a.cells[colIndex].innerText; const bv=b.cells[colIndex].innerText;
+    const an=parseFloat(av); const bn=parseFloat(bv);
+    const aNum=!isNaN(an); const bNum=!isNaN(bn);
+    if(aNum && bNum) return asc ? an-bn : bn-an;
+    return asc ? av.localeCompare(bv) : bv.localeCompare(av);
+  });
+  rows.forEach(r=>tbody.appendChild(r));
+  table.setAttribute("data-sort-asc", asc ? "true" : "false");
+}
+["city_table","edu_table","skill_table"].forEach(tid=>{
+  const ths = document.querySelectorAll(`#${tid} thead th`);
+  ths.forEach((th,i)=> th.addEventListener("click", ()=>sortTable(tid,i)));
+});
+</script>
+</body>
+</html>

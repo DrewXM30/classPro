@@ -1,0 +1,8 @@
+pandas
+numpy
+matplotlib
+openpyxl
+pyecharts
+echarts-china-provinces-pypkg
+echarts-china-cities-pypkg
+echarts-countries-pypkg
